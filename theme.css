@@ -1,0 +1,92 @@
+:root{color-scheme:light}
+html.dark{color-scheme:dark}
+
+body, .topo, .pagina, .adfs-hero, .adfs-seccao, .loja,
+.rodape, .bjj-footer, .loja-artigo, .adfs-cartao, .adfs-cargo,
+.contacto-cartao, .formulario__cartao, .loja__aviso-socios,
+.loja__etiqueta, .loja-artigo__icone{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+
+.theme-toggle{
+  display:inline-grid;
+  width:38px;
+  height:38px;
+  flex:none;
+  place-items:center;
+  border:1px solid rgba(127,127,127,.35);
+  border-radius:999px;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  margin-left:.25rem;
+}
+.theme-toggle:hover{background:rgba(127,127,127,.12)}
+.theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+.theme-toggle .icon-sun{display:none}
+html.dark .theme-toggle .icon-sun{display:block}
+html.dark .theme-toggle .icon-moon{display:none}
+
+html.dark body{background:#0f0f11;color:#f4f4f5}
+html.dark a{color:inherit}
+html.dark .topo{background:#18181b;color:#f4f4f5;border-bottom-color:#27272a}
+html.dark .pagina--cinza,
+html.dark .loja,
+html.dark .adfs-hero,
+html.dark .adfs-seccao.pagina--cinza{background:#121214;color:#f4f4f5}
+html.dark .adfs-seccao,
+html.dark .pagina{background:#0f0f11;color:#f4f4f5}
+html.dark .adfs-cartao,
+html.dark .adfs-cargo,
+html.dark .loja-artigo,
+html.dark .contacto-cartao,
+html.dark .formulario__cartao,
+html.dark .loja__aviso-socios,
+html.dark .loja__etiqueta,
+html.dark .loja-artigo__icone,
+html.dark .chamada{background:#18181b;color:#f4f4f5;border-color:#27272a}
+html.dark .adfs-cartao p,
+html.dark .adfs-seccao__cabecalho p,
+html.dark .contacto-cartao__texto,
+html.dark .loja-artigo__descricao,
+html.dark .loja-artigo__tipo,
+html.dark .loja__cabecalho>p:not(.loja__estado),
+html.dark .formulario__nota{color:#a1a1aa}
+html.dark .rodape{background:#18181b;color:#f4f4f5;border-top:1px solid #27272a}
+html.dark .rodape p{color:#a1a1aa}
+html.dark .bjj-footer{background:#0d0d0f}
+html.dark .botao,
+html.dark .loja-artigo__encomendar{background:#e4e4e7;color:#18181b;border-color:#e4e4e7}
+html.dark .botao--vermelho,
+html.dark .topo .botao,
+html.dark .adfs-cta .botao{background:#7e1102;color:#fff;border-color:#7e1102}
+html.dark .loja-artigo__acesso{background:#27272a;color:#fecaca}
+html.dark .evento{border-bottom-color:#27272a}
+html.dark .horario-cartao{background:#18181b;color:#f4f4f5;border-color:#27272a;border-top-color:#7e1102}
+html.dark .horario-cartao__categoria{color:#fecaca}
+html.dark .horario-lista div{border-bottom-color:#27272a}
+html.dark .horario-lista dt{color:#a1a1aa}
+html.dark .formulario input,
+html.dark .formulario textarea{background:#18181b;color:#f4f4f5;border-color:#27272a}
+html.dark .topo__logo{box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+
+/* Página inicial usa variáveis próprias e algumas superfícies externas. */
+html.dark body{--paper:#0f0f11;--ink:#f4f4f5;--muted:#a1a1aa;--line:#27272a}
+html.dark .topo{background:#18181b}
+html.dark .rodape{background:#18181b}
+html.dark .cookies-banner,
+html.dark .modal{background:#18181b;color:#f4f4f5;border-color:#27272a}
+html.dark .hero{background:#121214}
+html.dark .secao--cinza,
+html.dark .loja-destaque{background:#121214}
+html.dark .cartao,
+html.dark .destaque,
+html.dark .bloco,
+html.dark .cookies-banner__conteudo{background:#18181b;color:#f4f4f5;border-color:#27272a}
+
+@media(prefers-reduced-motion:reduce){
+  body, .topo, .pagina, .adfs-hero, .adfs-seccao, .loja,
+  .rodape, .bjj-footer, .loja-artigo, .adfs-cartao, .adfs-cargo,
+  .contacto-cartao, .formulario__cartao, .loja__aviso-socios,
+  .loja__etiqueta, .loja-artigo__icone{transition:none}
+}

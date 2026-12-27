@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área de sócio | Associação Desportiva Fabio Santos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="paginas.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="view-switcher.css">
+  <script src="theme.js"></script>
+  <script src="view-switcher.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="contentor topo__barra">
+    <div class="topo__identidade">
+      <img class="topo__logo" src="logo-associacao-teste.png" alt="Associação Desportiva Fábio Santos (ADFS)" width="48" height="48">
+      <a class="marca" href="html">Associação Desportiva Fabio Santos</a>
+    </div>
+    <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="modalidades.html">Modalidades</a><a href="eventos.html">Eventos</a><a href="loja.html">Loja</a><a href="contactos.html">Contactos</a><a href="adfs.html">ADFS</a><a class="botao" href="socio.html" aria-current="page">Área de sócio</a>
+    </nav>
+  </div>
+  <div class="bjj-belt-wrapper" aria-label="Faixa Preta de Jiu-Jitsu">
+    <div class="bjj-belt">
+      <div class="belt-left"></div>
+      <div class="belt-knot" aria-hidden="true"><span class="knot-tail left-tail"></span><span class="knot-tail right-tail"></span><span class="knot-center"></span></div>
+      <div class="belt-right"><div class="belt-tip"><i class="stripe"></i><i class="stripe"></i><i class="stripe"></i></div></div>
+    </div>
+  </div>
+</header>
+<main class="pagina">
+  <div class="contentor">
+    <h1>Área de sócio</h1>
+    <p class="pagina__introducao">Acede à tua área reservada ou cria o teu registo de sócio. Estes formulários são independentes dos contactos gerais.</p>
+    <div class="formulario__colunas">
+      <section class="formulario__cartao" aria-labelledby="login-titulo">
+        <h2 id="login-titulo">Entrar na área de sócio</h2>
+        <form class="formulario" action="api/socios/entrar.php" method="post">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" autocomplete="username" required>
+          <label for="login-password">Palavra-passe</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+          <button class="botao botao--vermelho" type="submit">Entrar</button>
+        </form>
+      </section>
+      <section class="formulario__cartao" aria-labelledby="registo-titulo">
+        <h2 id="registo-titulo">Registar sócio</h2>
+        <form class="formulario" action="api/socios/registar.php" method="post">
+          <label for="registo-nome">Nome completo</label>
+          <input id="registo-nome" name="nome" autocomplete="name" required>
+          <label for="registo-email">Email</label>
+          <input type="email" id="registo-email" name="email" autocomplete="email" required>
+          <label for="registo-password">Criar palavra-passe</label>
+          <input type="password" id="registo-password" name="password" autocomplete="new-password" minlength="8" required>
+          <label for="registo-password-confirmacao">Confirmar palavra-passe</label>
+          <input type="password" id="registo-password-confirmacao" name="password_confirmacao" autocomplete="new-password" minlength="8" required>
+          <button class="botao botao--vermelho" type="submit">Criar registo</button>
+        </form>
+      </section>
+    </div>
+    <p class="formulario__nota">O login e o registo usam endpoints próprios de autenticação, separados do envio de contactos. O backend ainda tem de ser configurado.</p>
+    <p><a href="contactos.html">Para questões gerais, visita Contactos.</a></p>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="contentor rodape__grelha"><div><strong>Associação Desportiva Fabio Santos</strong><p>Largo da Estação, n.º 4<br>2350-323, Riachos</p></div><div><strong>Contacto</strong><p>teamfsbjj@gmail.com<br>916 348 496</p></div><div><strong>Ligações</strong><p><a href="modalidades.html">Modalidades</a><br><a href="loja.html">Loja oficial</a></p></div></div>
+  <p class="rodape__fim">© 2026 Associação Desportiva Fabio Santos. Projeto de PAP.</p>
+</footer>
+<script src="paginas.js"></script>
+</body>
+</html>

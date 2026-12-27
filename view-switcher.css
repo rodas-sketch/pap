@@ -1,0 +1,77 @@
+.view-switcher{
+  position:fixed;
+  right:1rem;
+  bottom:1rem;
+  z-index:50;
+  display:flex;
+  gap:.25rem;
+  padding:.25rem;
+  border:1px solid rgba(127,127,127,.38);
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  color:#16211d;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  backdrop-filter:blur(10px);
+}
+html.dark .view-switcher{background:rgba(24,24,27,.94);color:#f4f4f5;border-color:#3f3f46}
+.view-switcher__botao{
+  display:inline-grid;
+  width:36px;
+  height:36px;
+  place-items:center;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+}
+.view-switcher__botao svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+.view-switcher__botao[aria-pressed="true"]{background:#7e1102;color:#fff}
+
+@media (min-width:391px){
+  body.mobile-preview{
+    width:390px;
+    height:844px;
+    max-height:90vh;
+    margin:18px auto;
+    border:1px solid rgba(127,127,127,.38);
+    border-radius:18px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    box-shadow:0 18px 55px rgba(0,0,0,.28);
+    scrollbar-width:none;
+    overscroll-behavior:contain;
+    contain:layout;
+  }
+  body.mobile-preview::-webkit-scrollbar{width:0;height:0}
+  html.mobile-preview-mode{
+    overflow:hidden;
+  }
+  html.dark body.mobile-preview{border-color:#3f3f46}
+  body.mobile-preview .topo{max-width:390px}
+  body.mobile-preview .contentor{width:calc(100% - 1.5rem)}
+  body.mobile-preview .topo__barra{gap:.5rem}
+  body.mobile-preview .topo__identidade .marca{font-size:1rem}
+  body.mobile-preview .topo{position:sticky;top:0}
+  body.mobile-preview [style*="position: fixed"],
+  body.mobile-preview [style*="position:fixed"]{position:absolute!important}
+  body.mobile-preview .view-switcher{position:fixed}
+  body.mobile-preview .cookies-banner{
+    position:absolute!important;
+    left:.75rem!important;
+    right:.75rem!important;
+    bottom:.75rem!important;
+    width:auto!important;
+  }
+}
+@media(max-width:390px){
+  body.mobile-preview{width:100%;height:100vh;max-height:100vh;border:0;border-radius:0;box-shadow:none;margin:0}
+  html.mobile-preview-mode{overflow:hidden}
+  body.mobile-preview .cookies-banner{
+    position:absolute!important;
+    left:.75rem!important;
+    right:.75rem!important;
+    bottom:.75rem!important;
+    width:auto!important;
+  }
+}

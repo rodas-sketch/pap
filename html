@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associação Desportiva Fabio Santos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfaf8;
+  --ink:#1c1c1a;
+  --muted:#6d6c68;
+  --accent:#7e1102;
+  --line:#e6e4e0;
+  --title:'Playfair Display',Georgia,serif;
+  --body:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);font-family:var(--body);color:var(--ink);line-height:1.65;font-size:1rem;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:var(--title);line-height:1.08;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(3.5rem,8vw,7.5rem);margin-bottom:2rem}
+h2{font-size:1.25rem}
+h3{font-size:1.5rem}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.contentor{width:min(1240px,100% - 3rem);margin-inline:auto}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.35rem;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font:500 .9rem var(--body);transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .3s ease,transform .3s ease}
+.botao:hover{background:var(--paper);color:var(--ink)}
+.botao--contorno{background:transparent;color:var(--ink)}
+.botao--branco{background:var(--accent);border-color:var(--accent);color:#fff}
+.botao--branco:hover{background:transparent;color:var(--accent)}
+.botao--pequeno{min-height:42px;padding:.55rem 1rem}
+
+.topo{position:relative;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.topo__barra{display:flex;align-items:center;justify-content:space-between;min-height:82px;padding-block:1rem;gap:2rem}
+.topo__identidade{display:flex;align-items:center;gap:.65rem}
+.marca{font-family:var(--title);font-size:1.2rem;font-weight:600;letter-spacing:-.03em;text-decoration:none}
+.menu{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.25rem)}
+.menu a{text-decoration:none;font-size:.85rem;font-weight:500}
+.menu a:not(.botao):hover{color:var(--accent)}
+.topo .botao--pequeno{min-width:0}
+.topo__logo{width:42px;height:42px;aspect-ratio:1;object-fit:contain;display:block;margin-left:.25rem;border-radius:50%}
+.menu-botao{display:none;background:transparent;border:1px solid var(--line);color:var(--ink);padding:.5rem .8rem;font:500 .85rem var(--body)}
+
+.hero{min-height:min(760px,calc(100svh - 82px));display:flex;align-items:center;padding-block:clamp(5rem,10vw,9rem);background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero__conteudo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);align-items:center;gap:clamp(3rem,9vw,9rem)}
+.hero__texto__bloco{min-width:0}
+.hero h1{max-width:9ch;font-size:clamp(4rem,9vw,8.5rem);line-height:.98;letter-spacing:-.065em;margin-bottom:2.5rem}
+.hero h1 span{display:block}
+.hero h1 span:last-child{color:var(--accent);font-style:italic}
+.hero__logo{width:min(100%,390px);aspect-ratio:1;object-fit:contain;justify-self:center}
+.hero__texto{max-width:28rem;color:var(--muted);font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.8;margin:0 0 2.25rem}
+.hero__acoes{display:flex;gap:.75rem;flex-wrap:wrap}
+.hero__acoes .botao{position:relative;min-width:172px;overflow:visible}
+.hero__acoes .botao::after{content:"✦  ❄  ✦";position:absolute;inset:auto 0 calc(100% + .35rem);color:#b88a35;font-size:.8rem;letter-spacing:.35em;opacity:0;pointer-events:none;transform:translateY(5px);transition:opacity .25s ease,transform .25s ease}
+.hero__acoes .botao:hover{box-shadow:0 0 0 1px rgba(184,138,53,.28),0 0 20px rgba(184,138,53,.2);transform:translateY(-2px)}
+.hero__acoes .botao:hover::after{opacity:1;transform:translateY(0)}
+
+.rodape{background:var(--paper);color:var(--ink);padding-top:2rem;border-top:1px solid var(--line)}
+.rodape--compacto{padding-top:2rem}
+.rodape__grelha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.rodape__grelha strong{font-size:.85rem;font-weight:600}
+.rodape p{margin:.4rem 0 0;color:var(--muted);font-size:.85rem;line-height:1.8}
+.rodape__grelha a{text-decoration-color:#b9b7b2;text-underline-offset:.2em}
+.rodape__fim{text-align:center;padding:1.5rem 1rem;font-size:.75rem;color:var(--muted);border-top:1px solid var(--line);margin:2rem 0 0}
+.rodape--compacto .rodape__fim{padding-block:1rem}
+
+.cookies-banner{position:fixed;inset:auto 1rem .75rem;z-index:10;display:block;width:min(760px,calc(100% - 2rem));max-width:none;margin-inline:auto;padding:.75rem 1rem;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.cookies-banner[hidden]{display:none}
+.cookies-banner__conteudo{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.cookies-banner h2{margin:0 0 .2rem;font:600 .85rem var(--body);letter-spacing:0}
+.cookies-banner__texto{margin:0;color:var(--muted);font-size:.8rem}
+.cookies-banner__acoes{display:flex;flex-shrink:0;gap:.75rem}
+.cookies-banner__botao{min-width:88px;padding:.55rem .85rem;border:1px solid transparent;background:transparent;font:500 .8rem var(--body);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.cookies-banner__botao--aceitar{background:#287b45;color:#fff;border-color:#287b45}
+.cookies-banner__botao--aceitar:hover{background:#1e6035;border-color:#1e6035}
+.cookies-banner__botao--recusar{color:var(--ink);border-color:#c9c7c2}
+.cookies-banner__botao--recusar:hover{background:#f0efec;border-color:var(--ink)}
+
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+body.reveal-ready .reveal{opacity:0;transform:translateY(18px)}
+body.reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal--delay{transition-delay:.16s}
+
+@media(max-width:760px){
+  .menu-botao{display:block}
+  .topo__barra{min-height:72px;flex-wrap:wrap;gap:.75rem}
+  .menu{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:0 0 1rem}
+  .menu--aberto{display:flex}
+  .hero{min-height:auto;padding-block:5rem}
+  .hero__conteudo{grid-template-columns:1fr;gap:2.5rem;text-align:left}
+  .hero h1{max-width:8ch;font-size:clamp(3.7rem,14vw,6.5rem);margin-bottom:1.75rem}
+  .hero__logo{width:min(240px,65vw);grid-row:1;justify-self:start}
+  .hero__texto{max-width:30rem}
+  .rodape__grelha{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .rodape__grelha>div:first-child{grid-column:1/-1}
+  .cookies-banner{padding:.75rem}
+  .cookies-banner__conteudo{align-items:stretch;flex-direction:column;gap:.75rem}
+  .cookies-banner__acoes{width:100%}
+  .cookies-banner__botao{flex:1}
+}
+@media(max-width:420px){
+  .contentor{width:calc(100% - 2rem)}
+  .hero__acoes{align-items:stretch;flex-direction:column}
+  .hero__acoes .botao{width:100%}
+  .rodape__grelha{grid-template-columns:1fr}
+  .rodape__grelha>div:first-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  body.reveal-ready .reveal{opacity:1;transform:none}
+  .hero__acoes .botao:hover{transform:none}
+}
+</style>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="view-switcher.css">
+<script src="theme.js"></script>
+<script src="view-switcher.js"></script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="contentor topo__barra reveal">
+    <div class="topo__identidade">
+      <img class="topo__logo" src="logo-associacao-teste.png" alt="Associação Desportiva Fábio Santos (ADFS)">
+      <a class="marca" href="html">Associação Desportiva</a>
+    </div>
+    <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="modalidades.html">Modalidades</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="loja.html">Loja</a>
+      <a href="contactos.html">Contactos</a>
+      <a href="adfs.html">ADFS</a>
+      <a class="botao botao--pequeno" href="socio.html">Área de sócio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="contentor hero__conteudo">
+    <div class="hero__texto__bloco reveal">
+      <h1><span>Treina.</span><span>Compete.</span><span>Pertence.</span></h1>
+      <p class="hero__texto">Modalidades, horários, eventos e loja oficial da Associação Desportiva, num só sítio.</p>
+      <div class="hero__acoes">
+        <a class="botao botao--branco" href="contactos.html">Quero experimentar</a>
+        <a class="botao botao--contorno" href="modalidades.html">Ver modalidades</a>
+      </div>
+    </div>
+    <img class="hero__logo reveal reveal--delay" src="logo-associacao-teste.png" alt="Logótipo da Associação Desportiva Fabio Santos">
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape rodape--compacto">
+  <div class="contentor rodape__grelha reveal">
+    <div><strong>Associação Desportiva Fabio Santos</strong><p>Largo da Estação, n.º 4<br>2350-323, Riachos</p></div>
+    <div><strong>Contacto</strong><p>teamfsbjj@gmail.com<br>916 348 496</p></div>
+    <div><strong>Ligações</strong><p><a href="socio.html">Quero ser sócio</a><br><a href="loja.html">Loja oficial</a></p></div>
+  </div>
+  <p class="rodape__fim">© 2026 Associação Desportiva Fabio Santos. Projeto de PAP.</p>
+</footer>
+
+<aside class="cookies-banner reveal" id="cookies-banner" role="region" aria-labelledby="cookies-titulo" aria-describedby="cookies-descricao">
+  <div class="cookies-banner__conteudo">
+    <div>
+      <h2 id="cookies-titulo">Utilização de cookies</h2>
+      <p class="cookies-banner__texto" id="cookies-descricao">Utilizamos cookies para melhorar a tua experiência de navegação. Podes continuar a navegar e escolher uma opção quando quiseres.</p>
+    </div>
+    <div class="cookies-banner__acoes">
+      <button class="cookies-banner__botao cookies-banner__botao--aceitar" type="button" data-consent="accepted">Aceitar</button>
+      <button class="cookies-banner__botao cookies-banner__botao--recusar" type="button" data-consent="rejected">Recusar</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Abre e fecha o menu no telemóvel
+  const botao = document.querySelector('.menu-botao');
+  const menu = document.getElementById('menu');
+  botao.addEventListener('click', () => {
+    const aberto = menu.classList.toggle('menu--aberto');
+    botao.setAttribute('aria-expanded', aberto);
+  });
+
+  const bannerCookies = document.getElementById('cookies-banner');
+
+  bannerCookies.addEventListener('click', (evento) => {
+    const botaoConsentimento = evento.target.closest('[data-consent]');
+    if (!botaoConsentimento) return;
+
+    bannerCookies.hidden = true;
+  });
+
+  const elementosComAnimacao = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('reveal-ready');
+    const observador = new IntersectionObserver((entradas, observer) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('is-visible');
+        observer.unobserve(entrada.target);
+      });
+    }, { threshold: 0.12 });
+    elementosComAnimacao.forEach((elemento) => observador.observe(elemento));
+  } else {
+    elementosComAnimacao.forEach((elemento) => elemento.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
